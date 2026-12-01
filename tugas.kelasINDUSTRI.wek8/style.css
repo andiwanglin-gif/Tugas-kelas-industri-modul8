@@ -309,3 +309,433 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outli
     animation-iteration-count: 1 !important;
   }
 }
+
+/* =================================
+   KALKULATOR NILAI RAPOR
+================================= */
+
+.halaman-kalkulator {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 20px;
+}
+
+.judul-kalkulator {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.label-kalkulator {
+  color: #ec6b9b;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.judul-kalkulator h2 {
+  color: #f17da7;
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.judul-kalkulator p,
+.deskripsi-kartu {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.kalkulator-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.kalkulator-layout .kartu {
+  background: rgba(40, 23, 33, 0.95);
+  border: 1px solid rgba(236, 107, 155, 0.2);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.kartu h3 {
+  color: #f17da7;
+  margin-bottom: 10px;
+}
+
+.deskripsi-kartu {
+  margin-bottom: 25px;
+}
+
+.kalkulator-form label {
+  display: block;
+  color: #e5cbd5;
+  font-size: 13px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.kalkulator-form input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 18px;
+  background: #21151c;
+  border: 1px solid #51303e;
+  border-radius: 9px;
+  color: white;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.kalkulator-form input:focus {
+  border-color: #ec6b9b;
+  box-shadow: 0 0 0 3px rgba(236,107,155,0.12);
+}
+
+.kelompok-nilai {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 15px;
+}
+
+.tombol-hitung {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #bd386c, #ec729c);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.tombol-hitung:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(236,107,155,0.25);
+}
+
+.tombol-hitung span {
+  margin-left: 8px;
+}
+
+.tombol-reset {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid #654052;
+  border-radius: 10px;
+  background: transparent;
+  color: #e9b4c9;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tombol-reset:hover {
+  background: #38202c;
+}
+
+.pesan-error {
+  color: #ff7777;
+  font-size: 13px;
+}
+
+.hasil-identitas {
+  padding: 15px;
+  background: #281923;
+  border-radius: 10px;
+  margin: 20px 0;
+  color: #ddd;
+  line-height: 2;
+}
+
+.nilai-besar {
+  padding: 25px;
+  text-align: center;
+  background: linear-gradient(135deg, #54263c, #a43c68);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: white;
+}
+
+.nilai-besar strong {
+  font-size: 48px;
+}
+
+.nilai-besar small {
+  color: #f5cada;
+}
+
+.hasil-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.hasil-detail div {
+  padding: 15px;
+  background: #281923;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hasil-detail span {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.hasil-detail strong {
+  color: #f17da7;
+  font-size: 17px;
+}
+
+.catatan-hasil {
+  color: #999;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+  .kalkulator-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .halaman-kalkulator {
+    margin: 25px auto;
+    padding: 15px;
+  }
+
+  .judul-kalkulator h2 {
+    font-size: 24px;
+  }
+
+  .kalkulator-layout .kartu {
+    padding: 20px;
+  }
+}
+
+/* TOMBOL KALKULATOR DI PROFIL */
+
+.btn-kalkulator {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px 15px;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #bd386c, #ec729c);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: 0.3s ease;
+}
+
+.btn-kalkulator:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(236,107,155,0.25);
+}
+
+/* BACKGROUND KALKULATOR */
+
+body:has(.rapor-container) {
+  background:
+    linear-gradient(rgba(15, 8, 13, 0.82), rgba(15, 8, 13, 0.90)),
+    url("bogell.jpg") center/cover fixed no-repeat;
+  min-height: 100vh;
+}
+
+/* CONTAINER */
+
+.rapor-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 15px;
+}
+
+.rapor-card {
+  width: 100%;
+  max-width: 750px;
+  padding: 35px;
+  border-radius: 22px;
+  background: rgba(32, 19, 27, 0.82);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.13);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  color: white;
+}
+
+.rapor-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.rapor-label {
+  color: #ed76a0;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.rapor-header h1 {
+  color: #f17da7;
+  margin: 12px 0;
+  font-size: 28px;
+}
+
+.rapor-header p {
+  color: #c6b6bf;
+  font-size: 14px;
+}
+
+.rapor-card h3 {
+  color: #f17da7;
+  margin: 25px 0 15px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.rapor-card label {
+  display: block;
+  margin-bottom: 8px;
+  color: #e9cbd8;
+  font-size: 13px;
+}
+
+.rapor-card input {
+  width: 100%;
+  padding: 13px;
+  background: rgba(15,10,14,0.8);
+  border: 1px solid #583347;
+  border-radius: 9px;
+  color: white;
+  outline: none;
+}
+
+.rapor-card input:focus {
+  border-color: #ed76a0;
+}
+
+.tabel-wrapper {
+  overflow-x: auto;
+}
+
+.tabel-nilai,
+.tabel-hasil {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.tabel-nilai th,
+.tabel-nilai td,
+.tabel-hasil td {
+  padding: 13px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  text-align: left;
+}
+
+.tabel-nilai th {
+  background: rgba(196,60,111,0.25);
+  color: #f17da7;
+}
+
+.tabel-nilai td {
+  color: #eee;
+}
+
+.tabel-nilai input {
+  max-width: 130px;
+}
+
+.btn-hitung,
+.btn-reset {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.25s;
+}
+
+.btn-hitung {
+  background: linear-gradient(135deg,#bd386c,#ed76a0);
+  color: white;
+  border: none;
+}
+
+.btn-hitung:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #bd386c55;
+}
+
+.btn-reset {
+  background: transparent;
+  border: 1px solid #bd6388;
+  color: #f1a1bd;
+}
+
+.hasil-rapor {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #563044;
+}
+
+.nilai-utama {
+  text-align: center;
+  padding: 25px;
+  border-radius: 15px;
+  background: linear-gradient(135deg,#813455,#c14d7b);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nilai-utama strong {
+  font-size: 48px;
+}
+
+.tabel-hasil {
+  margin-top: 20px;
+  color: #eee;
+}
+
+.tabel-hasil td:first-child {
+  color: #e88cac;
+  width: 40%;
+}
+
+#pesan-error {
+  color: #ff8585;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .rapor-card {
+    padding: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rapor-header h1 {
+    font-size: 23px;
+  }
+}

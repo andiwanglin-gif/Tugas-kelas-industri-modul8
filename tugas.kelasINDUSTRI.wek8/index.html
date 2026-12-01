@@ -17,14 +17,16 @@
     <article class="profile-card">
 
       <header class="card-aside">
+
         <button type="button" id="btnToggleTema" class="btn-tema">
           ☀️ Mode Terang
         </button>
 
         <div class="avatar-box">
-         <img src="bogell.jpg"
-     alt="Foto profil Andika Putra"
-     class="avatar-img">
+          <img
+            src="bogell.jpg"
+            alt="Foto profil Andika Putra"
+            class="avatar-img"
           >
         </div>
 
@@ -35,12 +37,19 @@
         <button type="button" id="btnKontak" class="btn-contact">
           Kirim Pesan
         </button>
+
+        <!-- TOMBOL KALKULATOR -->
+        <a href="kalkulator.html" class="btn-kalkulator">
+          🧮 Kalkulator Nilai
+        </a>
+
       </header>
 
       <section class="card-content" aria-label="Informasi profil">
 
         <section class="bio-section">
           <h2 class="section-heading">Tentang Saya</h2>
+
           <p class="bio-text">
             Saya adalah siswa kelas 10 jurusan Rekayasa Perangkat Lunak
             di SMKN Takeran. Saat ini saya sedang mempelajari HTML,
@@ -50,25 +59,31 @@
 
         <section class="skills-section">
           <h2 class="section-heading">Keahlian &amp; Kompetensi</h2>
+
           <p id="jumlah-skill" class="section-status">
             Memuat keahlian...
           </p>
+
           <ul id="daftar-skill" class="skill-matrix"></ul>
         </section>
 
         <section class="projects-section">
           <h2 class="section-heading">Proyek Saya</h2>
+
           <p id="status-proyek" class="section-status">
             Memuat proyek...
           </p>
+
           <div id="daftar-proyek" class="project-grid"></div>
         </section>
 
         <section class="github-section">
           <h2 class="section-heading">GitHub Repositories</h2>
+
           <p id="status-repo" class="section-status">
             Menyiapkan repositori...
           </p>
+
           <ul id="daftar-repo" class="repo-list"></ul>
         </section>
 
@@ -76,6 +91,7 @@
     </article>
   </main>
 
+  <!-- MODAL KONTAK -->
   <div
     id="modalKontak"
     class="modal-overlay"
@@ -85,6 +101,7 @@
     aria-labelledby="judulModal"
   >
     <div class="modal-box">
+
       <h2 id="judulModal">Hubungi Saya</h2>
 
       <p>
@@ -97,7 +114,9 @@
       <button type="button" id="btnTutupModal" class="btn-tutup">
         Tutup
       </button>
+
     </div>
   </div>
+
 </body>
 </html>

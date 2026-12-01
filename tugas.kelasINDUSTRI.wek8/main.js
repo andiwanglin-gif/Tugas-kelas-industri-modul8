@@ -1,10 +1,13 @@
 
 const usernameGitHub = "andiwanglin-gif";
-// Elemen keahlian
+
+// ==========================================
+// DATA KEAHLIAN
+// ==========================================
+
 const daftarSkill = document.querySelector("#daftar-skill");
 const jumlahSkill = document.querySelector("#jumlah-skill");
 
-// Memuat data keahlian dari file JSON
 async function muatKeahlian() {
   if (!daftarSkill || !jumlahSkill) return;
 
@@ -12,16 +15,16 @@ async function muatKeahlian() {
   daftarSkill.innerHTML = "";
 
   try {
-    const response = await fetch("data/keahlian.json");
+    const responseKeahlian = await fetch("data/keahlian.json");
 
-    if (!response.ok) {
-      throw new Error(`Gagal mengambil data keahlian. Status: ${response.status}`);
+    if (!responseKeahlian.ok) {
+      throw new Error("Gagal mengambil data keahlian");
     }
 
-    const skills = await response.json();
+    const skills = await responseKeahlian.json();
 
     if (!Array.isArray(skills)) {
-      throw new Error("Format data keahlian harus berupa array JSON.");
+      throw new Error("Format data keahlian tidak valid");
     }
 
     if (skills.length === 0) {
@@ -33,30 +36,37 @@ async function muatKeahlian() {
       const item = document.createElement("li");
       item.className = "skill-badge";
       item.textContent = `${skill.nama} (${skill.level})`;
+
       daftarSkill.appendChild(item);
     });
 
     jumlahSkill.textContent =
       `Ada ${skills.length} keahlian yang sedang saya kembangkan.`;
+
   } catch (error) {
     jumlahSkill.textContent = "Daftar keahlian gagal dimuat.";
     console.error("Kesalahan keahlian:", error);
   }
 }
 
-// Elemen proyek
+
+// ==========================================
+// DATA PROYEK
+// ==========================================
+
 let proyek = [];
+
 const daftarProyek = document.querySelector("#daftar-proyek");
 const statusProyek = document.querySelector("#status-proyek");
 
-// Menampilkan data proyek ke halaman
 function tampilkanProyek(dataProyek) {
   if (!daftarProyek) return;
 
   daftarProyek.innerHTML = "";
 
   if (!Array.isArray(dataProyek) || dataProyek.length === 0) {
-    daftarProyek.textContent = "Belum ada proyek yang ditambahkan.";
+    daftarProyek.textContent =
+      "Belum ada proyek yang ditambahkan.";
     return;
   }
 
@@ -65,19 +75,23 @@ function tampilkanProyek(dataProyek) {
     kartu.className = "project-card";
 
     const judul = document.createElement("h3");
-    judul.textContent = itemProyek.nama || "Proyek tanpa nama";
+    judul.textContent =
+      itemProyek.nama || "Proyek tanpa nama";
 
     const deskripsi = document.createElement("p");
-    deskripsi.textContent = itemProyek.deskripsi || "Belum ada deskripsi.";
+    deskripsi.textContent =
+      itemProyek.deskripsi || "Belum ada deskripsi.";
 
     kartu.append(judul, deskripsi);
 
     if (itemProyek.link) {
       const tautan = document.createElement("a");
+
       tautan.href = itemProyek.link;
       tautan.target = "_blank";
       tautan.rel = "noopener noreferrer";
       tautan.textContent = "Lihat proyek";
+
       kartu.appendChild(tautan);
     }
 
@@ -85,7 +99,6 @@ function tampilkanProyek(dataProyek) {
   });
 }
 
-// Memuat data proyek dari file JSON
 async function muatProyek() {
   if (!daftarProyek || !statusProyek) return;
 
@@ -93,31 +106,39 @@ async function muatProyek() {
   daftarProyek.innerHTML = "";
 
   try {
-    const response = await fetch("data/proyek.json");
+    const responseProyek = await fetch("data/proyek.json");
 
-    if (!response.ok) {
-      throw new Error(`Gagal mengambil data proyek. Status: ${response.status}`);
+    if (!responseProyek.ok) {
+      throw new Error(
+        `Gagal mengambil data proyek: ${responseProyek.status}`
+      );
     }
 
-    proyek = await response.json();
+    proyek = await responseProyek.json();
 
     if (!Array.isArray(proyek)) {
-      throw new Error("Format data proyek harus berupa array JSON.");
+      throw new Error("Format data proyek harus berupa array JSON");
     }
 
     tampilkanProyek(proyek);
-    statusProyek.textContent = `${proyek.length} proyek berhasil dibaca dari JSON.`;
+
+    statusProyek.textContent =
+      `${proyek.length} proyek berhasil dibaca dari JSON.`;
+
   } catch (error) {
     statusProyek.textContent = "Data proyek gagal dimuat.";
     console.error("Kesalahan proyek:", error);
   }
 }
 
-// Elemen repositori GitHub
+
+// ==========================================
+// GITHUB REPOSITORY
+// ==========================================
+
 const daftarRepo = document.querySelector("#daftar-repo");
 const statusRepo = document.querySelector("#status-repo");
 
-// Mengambil repositori publik dari GitHub API
 async function ambilRepo() {
   if (!daftarRepo || !statusRepo) return;
 
@@ -126,19 +147,22 @@ async function ambilRepo() {
 
   const alamatRepo =
     `https://api.github.com/users/${encodeURIComponent(usernameGitHub)}/repos`;
+
   const pilihan = "?sort=updated&per_page=6";
 
   try {
-    const response = await fetch(alamatRepo + pilihan);
+    const responseRepo = await fetch(alamatRepo + pilihan);
 
-    if (!response.ok) {
-      throw new Error(`GitHub API mengembalikan status ${response.status}`);
+    if (!responseRepo.ok) {
+      throw new Error(
+        `GitHub API error: ${responseRepo.status}`
+      );
     }
 
-    const repos = await response.json();
+    const repos = await responseRepo.json();
 
     if (!Array.isArray(repos)) {
-      throw new Error("Format data repositori tidak sesuai.");
+      throw new Error("Format repositori tidak sesuai");
     }
 
     if (repos.length === 0) {
@@ -161,56 +185,138 @@ async function ambilRepo() {
 
     statusRepo.textContent =
       `${repos.length} repositori publik terakhir diperbarui:`;
+
   } catch (error) {
     statusRepo.textContent =
       "Repositori gagal dimuat. Periksa username atau koneksi internet.";
+
     console.error("Kesalahan GitHub:", error);
   }
 }
 
-// Tombol ganti tema
+
+// ==========================================
+// GANTI TEMA
+// ==========================================
+
 const tombolTema = document.querySelector("#btnToggleTema");
 
 if (tombolTema) {
   tombolTema.addEventListener("click", () => {
     document.body.classList.toggle("light-mode");
 
-    const modeTerang = document.body.classList.contains("light-mode");
-    tombolTema.textContent = modeTerang ? "🌙 Mode Gelap" : "☀️ Mode Terang";
+    const modeTerang =
+      document.body.classList.contains("light-mode");
+
+    tombolTema.textContent = modeTerang
+      ? "🌙 Mode Gelap"
+      : "☀️ Mode Terang";
   });
 }
 
-// Modal kontak
+
+// ==========================================
+// MODAL KONTAK
+// ==========================================
+
 const modalKontak = document.querySelector("#modalKontak");
 const tombolKontak = document.querySelector("#btnKontak");
 const tombolTutupModal = document.querySelector("#btnTutupModal");
 
 function bukaModal() {
   if (!modalKontak) return;
+
   modalKontak.classList.add("active");
   modalKontak.setAttribute("aria-hidden", "false");
 }
 
 function tutupModal() {
   if (!modalKontak) return;
+
   modalKontak.classList.remove("active");
   modalKontak.setAttribute("aria-hidden", "true");
 }
 
-if (tombolKontak) tombolKontak.addEventListener("click", bukaModal);
-if (tombolTutupModal) tombolTutupModal.addEventListener("click", tutupModal);
+if (tombolKontak) {
+  tombolKontak.addEventListener("click", bukaModal);
+}
+
+if (tombolTutupModal) {
+  tombolTutupModal.addEventListener("click", tutupModal);
+}
 
 if (modalKontak) {
   modalKontak.addEventListener("click", (event) => {
-    if (event.target === modalKontak) tutupModal();
+    if (event.target === modalKontak) {
+      tutupModal();
+    }
   });
 }
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") tutupModal();
+  if (event.key === "Escape") {
+    tutupModal();
+  }
 });
 
-// Jalankan semua fitur setelah elemen HTML tersedia
+
+// ==========================================
+// JALANKAN SEMUA FITUR
+// ==========================================
+
 muatKeahlian();
 muatProyek();
 ambilRepo();
+
+/* KALKULATOR NILAI RAPOR */
+
+const formKalkulator = document.querySelector("#form-kalkulator");
+
+if (formKalkulator) {
+  formKalkulator.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const nama = document.querySelector("#nama-siswa").value;
+    const kelas = document.querySelector("#kelas-siswa").value;
+
+    const tugas = Number(document.querySelector("#nilai-tugas").value);
+    const uts = Number(document.querySelector("#nilai-uts").value);
+    const uas = Number(document.querySelector("#nilai-uas").value);
+    const hadir = Number(document.querySelector("#kehadiran").value);
+
+    const pesanError = document.querySelector("#pesan-error");
+
+    if ([tugas, uts, uas, hadir].some(
+      nilai => nilai < 0 || nilai > 100
+    )) {
+      pesanError.textContent = "Nilai harus antara 0 sampai 100.";
+      return;
+    }
+
+    pesanError.textContent = "";
+
+    const rata = (tugas + uts + uas) / 3;
+
+    let predikat;
+
+    if (rata >= 90) {
+      predikat = "A";
+    } else if (rata >= 80) {
+      predikat = "B";
+    } else if (rata >= 70) {
+      predikat = "C";
+    } else {
+      predikat = "D";
+    }
+
+    const KKM = 75;
+    const status = rata >= KKM ? "Tuntas" : "Belum Tuntas";
+
+    document.querySelector("#hasil-nama").textContent = "Nama: " + nama;
+    document.querySelector("#hasil-kelas").textContent = "Kelas: " + kelas;
+    document.querySelector("#hasil-rata").textContent = rata.toFixed(2);
+    document.querySelector("#hasil-predikat").textContent = predikat;
+    document.querySelector("#hasil-status").textContent = status;
+    document.querySelector("#hasil-hadir").textContent = hadir + "%";
+  });
+}
